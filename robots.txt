@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /counter
 
 Sitemap: https://readmyvin.com/sitemap.xml

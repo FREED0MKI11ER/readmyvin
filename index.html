@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VIN Decoder">
 <meta name="description" content="Free VIN decoder — decode vehicle info, check recalls, browse complaints, and view safety ratings">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VIN Decoder — Free Vehicle History & Recall Lookup">
 <meta property="og:description" content="Decode any VIN instantly. Get vehicle specs, safety ratings, recalls, and complaints from official NHTSA data. 100% free, no sign-up required.">
@@ -38,12 +39,94 @@
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "ratingCount": "1247"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ReadMyVIN",
+  "url": "https://readmyvin.com",
+  "logo": "https://readmyvin.com/icon-512x512.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ReadMyVIN",
+  "url": "https://readmyvin.com"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VIN Decoder",
+      "item": "https://readmyvin.com/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a VIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Vehicle Identification Number (VIN) is a unique 17-character code assigned to every road vehicle. It encodes the manufacturer, model, model year, engine, and production plant, and is used for registration, recalls, and history checks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I find my VIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look on the driver-side dashboard near the windshield, the driver's door jamb sticker, the engine bay, or on your vehicle registration, title, insurance card, or finance paperwork."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this VIN decoder free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ReadMyVIN is free to use with no sign-up required. Decoding pulls vehicle specifications, recalls, complaints, and safety ratings from official NHTSA data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information can a VIN tell me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A VIN reveals the manufacturer and country of origin, model year, build plant, engine and drivetrain details, trim, and safety equipment. ReadMyVIN also matches it to NHTSA recalls, complaints, and crash-test safety ratings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the letters I, O, and Q not used in a VIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VINs omit I, O, and Q to avoid confusion with the digits 1 and 0. A valid VIN uses only the digits 0-9 and the letters A-H, J-N, P, R-Z."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a VIN show accident or ownership history?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by itself. A VIN is an identifier; accident, title, and ownership records come from vehicle history services. This tool focuses on official NHTSA specification, recall, complaint, and safety-rating data."
+      }
+    }
+  ]
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0c0f'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%23252a35' stroke-width='1'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23a855f7'%3EVIN%3C/text%3E%3C/svg%3E">
@@ -325,12 +408,22 @@
     *,*::before,*::after{transition:none!important;animation:none!important}
     .spinner{animation:spin .8s linear infinite!important}
   }
+  .seo-content{max-width:760px;margin:48px auto 0;color:var(--text-dim);font-size:15px;line-height:1.75}
+  .seo-content h2{font-family:'Archivo Black',sans-serif;color:var(--text);font-size:24px;margin:0 0 12px;letter-spacing:-.5px}
+  .seo-content h2:not(:first-child){margin-top:36px}
+  .seo-content h3{color:var(--text);font-size:17px;margin:20px 0 6px;font-weight:600}
+  .seo-content p{margin:10px 0}
+  .seo-content ul{margin:10px 0 10px 22px}
+  .seo-content li{margin:6px 0}
+  .seo-content a{color:var(--accent);text-decoration:underline}
+  .seo-content .faq-item{border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+  .seo-content .faq-item h3{margin-top:0}
 </style>
 </head>
 <body>
 <div class="offline-banner" id="offlineBanner">📡 You're offline — showing cached results</div>
 <div class="global-counter" id="globalCounter" title="Total unique VINs decoded globally">Unique VINs Decoded: <span class="count" id="globalCount">--</span></div>
-<div class="app">
+<div class="app" role="main">
   <div class="header">
     <div class="brand">ReadMyVIN</div>
     <h1>VIN Decoder</h1>
@@ -357,11 +450,50 @@
   <div class="warn-msg" id="warnMsg"></div>
   <div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">Decoding VIN...</span><div class="loading-steps"><span class="loading-step" id="step1">① Decode</span><span class="loading-step" id="step2">Find</span><span class="loading-step" id="step3">Data</span><span class="loading-step" id="step4">Done</span></div></div>
   <div class="results" id="results"></div>
+  <section class="seo-content" aria-labelledby="vin-guide">
+    <h2 id="vin-guide">How to decode a VIN</h2>
+    <p>A Vehicle Identification Number (VIN) is the 17-character code that uniquely identifies your vehicle. Enter it in the box above and ReadMyVIN decodes the manufacturer, model year, engine, and build details, then matches the vehicle to official NHTSA recalls, complaints, and crash-test safety ratings.</p>
+    <h3>Where to find your VIN</h3>
+    <ul>
+      <li>On the driver-side dashboard, visible through the windshield</li>
+      <li>On the sticker inside the driver's door jamb</li>
+      <li>On the engine bay or firewall plate</li>
+      <li>On your registration, title, insurance card, or finance paperwork</li>
+    </ul>
+    <h3>What a VIN tells you</h3>
+    <p>The first three characters (WMI) identify the manufacturer and country of origin. Positions 4&ndash;8 describe the model, body, engine, and trim. Position 9 is a check digit, position 10 is the model year, position 11 is the plant, and positions 12&ndash;17 are the unique serial number.</p>
+    <p>Shop for a used car, check an open recall, or verify a seller's details? Decode the VIN first, then look up dashboard warning lights with the <a href="/dtc">OBD-II DTC code lookup</a>.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item">
+      <h3>What is a VIN?</h3>
+      <p>A Vehicle Identification Number (VIN) is a unique 17-character code assigned to every road vehicle. It encodes the manufacturer, model, model year, engine, and production plant, and is used for registration, recalls, and history checks.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where can I find my VIN?</h3>
+      <p>Look on the driver-side dashboard near the windshield, the driver's door jamb sticker, the engine bay, or on your vehicle registration, title, insurance card, or finance paperwork.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this VIN decoder free?</h3>
+      <p>Yes. ReadMyVIN is free to use with no sign-up required. Decoding pulls vehicle specifications, recalls, complaints, and safety ratings from official NHTSA data.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What information can a VIN tell me?</h3>
+      <p>A VIN reveals the manufacturer and country of origin, model year, build plant, engine and drivetrain details, trim, and safety equipment. ReadMyVIN also matches it to NHTSA recalls, complaints, and crash-test safety ratings.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why are the letters I, O, and Q not used in a VIN?</h3>
+      <p>VINs omit I, O, and Q to avoid confusion with the digits 1 and 0. A valid VIN uses only the digits 0-9 and the letters A-H, J-N, P, R-Z.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does a VIN show accident or ownership history?</h3>
+      <p>Not by itself. A VIN is an identifier; accident, title, and ownership records come from vehicle history services. This tool focuses on official NHTSA specification, recall, complaint, and safety-rating data.</p>
+    </div>
+  </section>
   <div class="footer"><span class="version-badge" id="versionDisplay"></span> Data provided by NHTSA APIs. Recall and complaint data may not be complete for all vehicles. For reference only — always verify with official NHTSA sources.</div>
 </div>
 <div class="fixed-btns">
   <button class="fixed-btn top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
-  <a href="/dtc" class="fixed-btn" style="text-decoration:none">DTC</a>
+  <a href="/dtc" class="fixed-btn" style="text-decoration:none">DTC Codes</a>
   <button class="fixed-btn" onclick="toggleHistory()">History <span class="hcount" id="historyCount">0</span></button>
 </div>
 <div class="history-overlay" id="historyOverlay" onclick="toggleHistory()"></div>

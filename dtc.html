@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DTC Lookup">
 <meta name="description" content="Free OBD-II DTC code lookup — search diagnostic trouble codes with common causes, severity, and related codes">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DTC Lookup — Free OBD-II Trouble Code Reference">
 <meta property="og:description" content="Search any OBD-II diagnostic trouble code. Get severity ratings, common causes, related codes, and technical notes. SAE J2012 / ISO 15031-6 standardized.">
@@ -37,6 +38,91 @@
     "price": "0",
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ReadMyVIN",
+  "url": "https://readmyvin.com",
+  "logo": "https://readmyvin.com/icon-512x512.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ReadMyVIN",
+  "url": "https://readmyvin.com"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VIN Decoder",
+      "item": "https://readmyvin.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "OBD-II DTC Lookup",
+      "item": "https://readmyvin.com/dtc"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a DTC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Diagnostic Trouble Code (DTC) is a code stored by a vehicle's engine or body control module when it detects a fault in a monitored system. OBD-II codes are read with a scan tool and follow the SAE J2012 / ISO 15031-6 standard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the letters P, B, C, and U mean in a DTC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first character identifies the system: P is Powertrain, B is Body, C is Chassis, and U is Network or communication. The remaining digits narrow down the specific circuit or component."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are all OBD-II codes universal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Codes beginning with P0, P2, B0, C0, and U0 are universal SAE standard codes shared across manufacturers. Codes such as P1, B1, C1, and U1 are manufacturer-specific and their definitions can vary by make and model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this DTC lookup free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ReadMyVIN's OBD-II DTC lookup is free and requires no sign-up. Search by code, system, or keyword to see severity, common causes, related codes, and technical notes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I clear a trouble code by disconnecting the battery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is not recommended. Disconnecting the battery or clearing codes without repairing the fault erases freeze-frame data and resets emissions readiness monitors, and the code usually returns. Diagnose and repair the underlying issue first."
+      }
+    }
+  ]
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0c0f'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%23252a35' stroke-width='1'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23a855f7'%3EDTC%3C/text%3E%3C/svg%3E">
@@ -187,10 +273,20 @@
   @media(prefers-reduced-motion:reduce){
     *,.dtc-detail,.recent-drawer{transition:none!important;animation:none!important}
   }
+  .seo-content{max-width:760px;margin:48px auto 0;color:var(--text-dim);font-size:15px;line-height:1.75}
+  .seo-content h2{font-family:'Archivo Black',sans-serif;color:var(--text);font-size:24px;margin:0 0 12px;letter-spacing:-.5px}
+  .seo-content h2:not(:first-child){margin-top:36px}
+  .seo-content h3{color:var(--text);font-size:17px;margin:20px 0 6px;font-weight:600}
+  .seo-content p{margin:10px 0}
+  .seo-content ul{margin:10px 0 10px 22px}
+  .seo-content li{margin:6px 0}
+  .seo-content a{color:var(--accent);text-decoration:underline}
+  .seo-content .faq-item{border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+  .seo-content .faq-item h3{margin-top:0}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" role="main">
   <div class="header">
     <h1><span class="obd">OBD-II</span> DTC Lookup</h1>
     <p>Search diagnostic trouble codes by code, system, or keyword</p>
@@ -214,11 +310,44 @@
 
   <div class="dtc-list" id="dtcList" role="list"></div>
   <div class="empty-state" id="empty" style="display:none"><p>No codes match</p><span>Try different keywords or clear filters.</span></div>
+  <section class="seo-content" aria-labelledby="dtc-guide">
+    <h2 id="dtc-guide">How to read OBD-II codes</h2>
+    <p>An OBD-II diagnostic trouble code (DTC) is a standardized identifier stored by your vehicle's control module when it detects a fault. Search for a code above, or filter by system, to see its description, severity, common causes, related codes, and technical notes.</p>
+    <h3>P, B, C, and U code categories</h3>
+    <ul>
+      <li><strong>P &mdash; Powertrain:</strong> engine, transmission, emissions, and fuel systems</li>
+      <li><strong>B &mdash; Body:</strong> airbags, seatbelts, climate control, and lighting</li>
+      <li><strong>C &mdash; Chassis:</strong> brakes, steering, suspension, and ABS</li>
+      <li><strong>U &mdash; Network:</strong> module communication and CAN bus faults</li>
+    </ul>
+    <p>Codes starting with P0, P2, B0, C0, and U0 are universal SAE standard codes. Codes such as P1, B1, C1, and U1 are manufacturer-specific and can vary by make. To check a specific vehicle, use the <a href="/">free VIN decoder</a> to confirm the exact make, model, and year before diagnosing.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item">
+      <h3>What is a DTC?</h3>
+      <p>A Diagnostic Trouble Code (DTC) is a code stored by a vehicle's engine or body control module when it detects a fault in a monitored system. OBD-II codes are read with a scan tool and follow the SAE J2012 / ISO 15031-6 standard.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What do the letters P, B, C, and U mean in a DTC?</h3>
+      <p>The first character identifies the system: P is Powertrain, B is Body, C is Chassis, and U is Network or communication. The remaining digits narrow down the specific circuit or component.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are all OBD-II codes universal?</h3>
+      <p>No. Codes beginning with P0, P2, B0, C0, and U0 are universal SAE standard codes shared across manufacturers. Codes such as P1, B1, C1, and U1 are manufacturer-specific and their definitions can vary by make and model.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this DTC lookup free?</h3>
+      <p>Yes. ReadMyVIN's OBD-II DTC lookup is free and requires no sign-up. Search by code, system, or keyword to see severity, common causes, related codes, and technical notes.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I clear a trouble code by disconnecting the battery?</h3>
+      <p>It is not recommended. Disconnecting the battery or clearing codes without repairing the fault erases freeze-frame data and resets emissions readiness monitors, and the code usually returns. Diagnose and repair the underlying issue first.</p>
+    </div>
+  </section>
 </div>
 
 <div class="fixed-btns">
   <button class="fixed-btn top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
-  <a href="/" class="fixed-btn">VIN</a>
+  <a href="/" class="fixed-btn">VIN Decoder</a>
   <button class="fixed-btn" id="recentBtn" onclick="toggleRecent()">History <span class="hcount" id="recentCount">0</span></button>
 </div>
 
