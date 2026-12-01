@@ -378,7 +378,7 @@ func main() {
 	go startScheduledImport()
 
 	srv := &http.Server{
-		Addr:              ":8097",
+		Addr:              "127.0.0.1:8097",
 		Handler:           gzhttp.GzipHandler(http.DefaultServeMux),
 		ReadHeaderTimeout: 15 * time.Second,
 	}
@@ -387,7 +387,7 @@ func main() {
 	defer stop()
 
 	go func() {
-		log.Println("Server listening on :8097")
+		log.Println("Server listening on 127.0.0.1:8097")
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("Server error: %v", err)
 		}
