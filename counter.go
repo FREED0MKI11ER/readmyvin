@@ -853,47 +853,55 @@ func processZip(zipPath string) error {
 			continue
 		}
 
-		// Read line by line using simple string split - more resilient to malformed data
-		var records [][]string
-		lineNum := 0
+		// Stream line by line and insert in bounded batches so we never hold a
+		// whole multi-million-row file in memory (this previously OOM'd small
+		// servers on the 2M+ row year-range files).
+		const batchSize = 50000
+		batch := make([][]string, 0, batchSize)
 		scanner := bufio.NewScanner(rc)
+		scanner.Buffer(make([]byte, 64*1024), 4*1024*1024)
+		parsed := 0
+		firstRow := true
+		headerSkipped := false
 		for scanner.Scan() {
-			lineNum++
 			line := scanner.Text()
-			// Skip empty lines
 			if strings.TrimSpace(line) == "" {
 				continue
 			}
-			// Simple tab split - takes first 7 fields max to avoid issues with embedded tabs
 			fields := strings.Split(line, "\t")
-			// Trim each field
 			for i := range fields {
 				fields[i] = strings.TrimSpace(fields[i])
 			}
-			// Only keep first 15 fields (to capture: ID, dates, TSB#, type, MAKE, MODEL, YEAR, system, code, component, description)
 			if len(fields) > 15 {
 				fields = fields[:15]
 			}
-			records = append(records, fields)
+			if firstRow {
+				firstRow = false
+				if hasHeaderRow(fields) {
+					headerSkipped = true
+					log.Printf("  Skipping header row")
+					continue
+				}
+			}
+			batch = append(batch, fields)
+			parsed++
+			if len(batch) >= batchSize {
+				processRecordsPositional(batch)
+				batch = make([][]string, 0, batchSize)
+			}
 		}
 		rc.Close()
-
-		if len(records) == 0 {
+		if err := scanner.Err(); err != nil {
+			log.Printf("  Scanner error: %v", err)
+		}
+		if len(batch) > 0 {
+			processRecordsPositional(batch)
+		}
+		if parsed == 0 {
 			log.Printf("  No records found in file")
-			continue
+		} else {
+			log.Printf("  Parsed %d records (header: %v)", parsed, headerSkipped)
 		}
-
-		// Check if first row is likely a header row
-		if len(records) > 0 {
-			hasHeader := hasHeaderRow(records[0])
-			if hasHeader {
-				records = records[1:]
-			}
-			log.Printf("  Parsed %d records (header: %v)", len(records), hasHeader)
-		}
-
-		// Process the records using positional mapping (files have no headers)
-		processRecordsPositional(records)
 	}
 
 	return nil
