@@ -409,6 +409,7 @@
     .spinner{animation:spin .8s linear infinite!important}
   }
   .seo-content{max-width:760px;margin:48px auto 0;color:var(--text-dim);font-size:15px;line-height:1.75}
+  .seo-content[hidden]{display:none}
   .seo-content h2{font-family:'Archivo Black',sans-serif;color:var(--text);font-size:24px;margin:0 0 12px;letter-spacing:-.5px}
   .seo-content h2:not(:first-child){margin-top:36px}
   .seo-content h3{color:var(--text);font-size:17px;margin:20px 0 6px;font-weight:600}
@@ -450,7 +451,7 @@
   <div class="warn-msg" id="warnMsg"></div>
   <div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">Decoding VIN...</span><div class="loading-steps"><span class="loading-step" id="step1">① Decode</span><span class="loading-step" id="step2">Find</span><span class="loading-step" id="step3">Data</span><span class="loading-step" id="step4">Done</span></div></div>
   <div class="results" id="results"></div>
-  <section class="seo-content" aria-labelledby="vin-guide">
+  <section class="seo-content" id="vinGuideSection" aria-labelledby="vin-guide">
     <h2 id="vin-guide">How to decode a VIN</h2>
     <p>A Vehicle Identification Number (VIN) is the 17-character code that uniquely identifies your vehicle. Enter it in the box above and ReadMyVIN decodes the manufacturer, model year, engine, and build details, then matches the vehicle to official NHTSA recalls, complaints, and crash-test safety ratings.</p>
     <h3>Where to find your VIN</h3>
@@ -1022,7 +1023,7 @@ async function decodeVIN(shouldIncrement = true){
   if(ec&&ec!=='0')html+=`<div class="section-title"><div class="dot" style="background:var(--text-muted)"></div>Decode Notes</div><div class="status-bar info"><span>ℹ</span> ${esc(et)||'Error codes: '+esc(ec)}</div>`;
 
   // Show decode results immediately, then fetch supplemental data
-  res.innerHTML=html;res.classList.add('active');
+  res.innerHTML=html;res.classList.add('active');setVinGuide(false);
   res.dataset.summary=summaryText;
   
   // Cache initial results for offline viewing (non-blocking)
@@ -1296,6 +1297,7 @@ async function loadFromHistory(vin){
       document.getElementById('results').innerHTML=cached.resultsHtml||'<div class="status-bar info"><span>ℹ</span> Showing cached results from '+new Date(cached.date).toLocaleDateString()+'</div>';
       document.getElementById('results').dataset.summary=cached.summaryText||'';
       document.getElementById('results').classList.add('active');
+      setVinGuide(false);
       updateVisual(vin, null);
       return;
     }
@@ -1344,6 +1346,8 @@ if(lastVin&&lastVin.length===17&&/^[A-HJ-NPR-Z0-9]{17}$/.test(lastVin)){
   document.getElementById('vinInput').dispatchEvent(new Event('input'));
 }
 
+function setVinGuide(show){const el=document.getElementById('vinGuideSection');if(el)el.hidden=!show;}
+
 function resetDecode(){
   vinInput.value='';
   document.getElementById('charCount').textContent='0 / 17';
@@ -1352,6 +1356,7 @@ function resetDecode(){
   document.getElementById('errorMsg').classList.remove('active');
   document.getElementById('warnMsg').classList.remove('active');
   document.getElementById('results').classList.remove('active');
+  setVinGuide(true);
   updateVisual('');
   activeFilter=null;
   localStorage.removeItem(LAST_VIN_KEY);
@@ -1413,7 +1418,7 @@ document.getElementById('versionDisplay').textContent = 'v' + VERSION;
     if(hasCamera)btn.classList.add('mobile-visible');
   }
 })();
-(function(){const p=new URLSearchParams(window.location.search);const u=p.get('vin');if(u&&u.length===17&&/^[A-HJ-NPR-Z0-9]{17}$/.test(u)){document.getElementById('vinInput').value=u;document.getElementById('vinInput').dispatchEvent(new Event('input'));setTimeout(()=>decodeVIN(false),100)}})();
+(function(){const p=new URLSearchParams(window.location.search);const u=p.get('vin');if(u&&u.length===17&&/^[A-HJ-NPR-Z0-9]{17}$/.test(u)){document.getElementById('vinInput').value=u;document.getElementById('vinInput').dispatchEvent(new Event('input'));setVinGuide(false);setTimeout(()=>decodeVIN(false),100)}})();
 window.addEventListener('scroll',()=>{document.getElementById('topBtn').classList.toggle('visible',window.scrollY>300)},{passive:true});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
 

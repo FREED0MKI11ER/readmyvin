@@ -474,6 +474,7 @@ const Scanner = (() => {
 
   async function initTesseractWorker() {
     if (tesseractWorker) return tesseractWorker;
+    if (!window.Tesseract) return null; // OCR library unavailable - barcode scanning still works
     
     if (DEBUG) console.log('[OCR] Initializing Tesseract worker...');
     
@@ -619,6 +620,7 @@ const Scanner = (() => {
     
     try {
       const worker = await initTesseractWorker();
+      if (!worker) return;
       const canvas = captureFrame();
       if (!canvas) return;
       
@@ -821,27 +823,14 @@ const Scanner = (() => {
     const isIos = isIOS();
     if (DEBUG) console.log('[Scanner] openScanner: iOS:', isIos, 'User Agent:', navigator.userAgent);
 
-    if (DEBUG) console.log('[Scanner] Loading libraries...');
-    try {
-      const loadPromises = [loadTesseract()];
-      if (!window.adapter) {
-        loadPromises.push(loadWebRTCAdapter());
-      }
-      await Promise.all(loadPromises);
-      if (DEBUG) console.log('[Scanner] Libraries loaded');
-    } catch (e) {
-      status.textContent = 'Failed to load scanner. Please try again.';
-      status.className = 'scan-status error';
-      if (DEBUG) console.error('[Scanner] Library load failed:', e);
-      return;
-    }
-
     if (isScanning) {
-      closeScanner();
+      await closeScanner();
     }
 
     if (DEBUG) console.log('[Scanner] Checking native BarcodeDetector support:', hasNativeBarcodeDetector());
 
+    // Start the camera first: Safari requires getUserMedia to run in the same
+    // user-gesture turn as the tap, so we must not await network loads before it.
     const cameraResult = await initCamera(status);
     if (!cameraResult.success) {
       status.textContent = getErrorMessage(cameraResult.error);
@@ -849,6 +838,20 @@ const Scanner = (() => {
       if (DEBUG) console.error('[Scanner] Camera initialization failed:', cameraResult.error);
       return;
     }
+
+    // Libraries are best-effort: a CDN hiccup must not stop barcode scanning.
+    if (DEBUG) console.log('[Scanner] Loading libraries...');
+    const loadPromises = [
+      loadTesseract().catch(() => {
+        if (DEBUG) console.warn('[Scanner] OCR library failed to load; continuing without OCR');
+      })
+    ];
+    if (!window.adapter) {
+      loadPromises.push(loadWebRTCAdapter().catch(() => {
+        if (DEBUG) console.warn('[Scanner] WebRTC adapter failed to load (optional)');
+      }));
+    }
+    await Promise.all(loadPromises);
 
     await startDetectionLoop(status, onVINDetected);
     isScanning = true;
